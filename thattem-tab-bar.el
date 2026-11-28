@@ -110,11 +110,8 @@
 
   (when thattem-tab-bar-mode
     ;; Add advice
-    (unless (advice-member-p
-             #'thattem-tab-bar--advice-around--tab-bar-mouse-1
-             'tab-bar-mouse-1)
-      (advice-add 'tab-bar-mouse-1 :around
-                  #'thattem-tab-bar--advice-around--tab-bar-mouse-1))
+    (advice-add 'tab-bar-mouse-1 :around
+                #'thattem-tab-bar--advice-around--tab-bar-mouse-1)
     ;; Start timer
     (thattem-tab-bar-start-timer
      thattem-tab-bar-workspace-timer)
